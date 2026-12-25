@@ -2,5 +2,10 @@
 node_modules/
 __pycache__/
 *.pyc
+.venv/
 venv/
 Upload/
+upload/
+instance/
+*.db
+*.sqlite3

@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#2169e8">
     <title>{% if mode == 'login' %}Log in{% else %}Create account{% endif %} | AI Health Analyzer</title>
     <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
-    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon-192.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -20,14 +20,15 @@
     <header class="site-header">
         <nav class="navbar container" aria-label="Main navigation">
                 <a class="brand" href="/"><span class="brand-mark"><img
-                    src="{{ url_for('static', filename='favicon.png') }}" alt="AI Health Analyzer" width="28"
+                    src="{{ url_for('static', filename='icon-192.png') }}" alt="AI Health Analyzer" width="28"
                     height="28"></span><span>AI Health Analyzer</span></a>
             <a href="/" class="auth-back">&larr; Back to home</a>
         </nav>
     </header>
     <main class="auth-main container">
         <section class="auth-card" aria-labelledby="auth-title">
-            <div class="auth-icon" aria-hidden="true">&#10022;</div>
+            <img class="auth-logo" src="{{ url_for('static', filename='icon-192.png') }}"
+                alt="AI Health Analyzer" width="64" height="64">
             {% if mode == 'login' %}
             <p class="eyebrow">Welcome back</p>
             <h1 id="auth-title">Log in to your account</h1>
