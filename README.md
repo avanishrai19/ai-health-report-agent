@@ -44,6 +44,6 @@ This is a Flask/Python application, so GitHub Pages cannot run it. Create a **We
 - **Build command:** `pip install -r requirements.txt`
 - **Start command:** `gunicorn app:app`
 - Add `GENAI_API_KEY` and a stable, randomly generated `SECRET_KEY` under the service's environment variables.
-- Create a persistent PostgreSQL or MySQL database and set the web service's `DATABASE_URL` to its connection URL. Render deployments now require both `SECRET_KEY` and `DATABASE_URL`; the local SQLite fallback is intended for development only because Render's service filesystem is not persistent.
+- For persistent accounts and sessions across deploys, create a PostgreSQL or MySQL database and set the web service's `DATABASE_URL` to its connection URL. Without it, the app starts with SQLite, but Render's filesystem is temporary and stored data may be lost on redeploy or restart.
 
 Render will provide a service URL for the live app. The GitHub repository URL itself displays the README and is not the app URL. After pushing changes, trigger a new deployment on the hosting service.
