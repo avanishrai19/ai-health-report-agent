@@ -11,18 +11,29 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # App Setup and Secret Key for Session
+is_render = os.getenv("RENDER", "").lower() == "true"
+secret_key = os.getenv("SECRET_KEY")
+database_url = os.getenv("DATABASE_URL")
+
+if is_render and not secret_key:
+    raise RuntimeError("Set SECRET_KEY in Render environment variables to keep sessions stable.")
+if is_render and not database_url:
+    raise RuntimeError("Set DATABASE_URL to a persistent PostgreSQL database on Render.")
+
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY") or os.urandom(32)
+app.secret_key = secret_key or os.urandom(32)
 
 # ==========================================
 # 1. DATABASE CONFIGURATION[cite: 1]
 # ==========================================
-database_url = os.getenv("DATABASE_URL")
 if database_url and database_url.startswith("postgres://"):
     database_url = database_url.replace("postgres://", "postgresql://", 1)
+elif database_url and database_url.startswith("mysql://"):
+    database_url = database_url.replace("mysql://", "mysql+pymysql://", 1)
 
 os.makedirs(app.instance_path, exist_ok=True)
 app.config["SQLALCHEMY_DATABASE_URI"] = database_url or "sqlite:///health_report_analyzer.db"
+app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 

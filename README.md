@@ -35,7 +35,7 @@ An AI-powered Flask web app that reads medical PDF reports and presents health i
 
    Open <http://127.0.0.1:5000>.
 
-The app uses a local SQLite database by default. Set `DATABASE_URL` to a PostgreSQL connection URL when using a hosted database.
+The app uses a local SQLite database by default. For hosted storage, set `DATABASE_URL` to a PostgreSQL or MySQL connection URL. Standard `mysql://` URLs are routed through the installed PyMySQL driver.
 
 ## Deploy on Render
 
@@ -43,7 +43,7 @@ This is a Flask/Python application, so GitHub Pages cannot run it. Create a **We
 
 - **Build command:** `pip install -r requirements.txt`
 - **Start command:** `gunicorn app:app`
-- Add `GENAI_API_KEY` and `SECRET_KEY` under the service's environment variables.
-- For persistent user accounts, add a PostgreSQL database and set `DATABASE_URL` to its internal connection URL.
+- Add `GENAI_API_KEY` and a stable, randomly generated `SECRET_KEY` under the service's environment variables.
+- Create a persistent PostgreSQL or MySQL database and set the web service's `DATABASE_URL` to its connection URL. Render deployments now require both `SECRET_KEY` and `DATABASE_URL`; the local SQLite fallback is intended for development only because Render's service filesystem is not persistent.
 
 Render will provide a service URL for the live app. The GitHub repository URL itself displays the README and is not the app URL. After pushing changes, trigger a new deployment on the hosting service.
