@@ -6,7 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="AI Health Report Analyzer turns complex medical reports into clear, simple insights.">
+    <meta name="theme-color" content="#2169e8">
     <title>AI Health Report Analyzer</title>
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -18,8 +21,9 @@
 <body>
     <header class="site-header">
         <nav class="navbar container" aria-label="Main navigation">
-            <a class="brand" href="/" aria-label="AI Health Analyzer home"><span class="brand-mark"
-                    aria-hidden="true">&#10022;</span><span>AI Health Analyzer</span></a>
+                <a class="brand" href="/" aria-label="AI Health Analyzer home"><span class="brand-mark"><img
+                    src="{{ url_for('static', filename='favicon.png') }}" alt="AI Health Analyzer" width="28"
+                    height="28"></span><span>AI Health Analyzer</span></a>
             <div class="nav-links">
                 <a href="#how-it-works">How it works</a><a href="#features">Features</a>
                 <a href="/login" class="nav-login">Log in</a>
@@ -128,11 +132,19 @@
         </section>
     </main>
     <footer class="site-footer">
-        <div class="container"><span class="brand"><span class="brand-mark" aria-hidden="true">&#10022;</span> AI Health
-                Analyzer</span>
+        <div class="container"><span class="brand"><span class="brand-mark"><img
+                src="{{ url_for('static', filename='favicon.png') }}" alt="AI Health Analyzer" width="28"
+                height="28"></span> AI Health Analyzer</span>
             <p>For informational purposes only. Always consult a qualified healthcare professional.</p>
         </div>
     </footer>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(() => console.log('Service Worker registered!'))
+                .catch((err) => console.log('SW Error:', err));
+        }
+    </script>
 </body>
 
 </html>

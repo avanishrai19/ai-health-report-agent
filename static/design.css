@@ -107,6 +107,13 @@ button {
     box-shadow: 0 7px 16px rgba(33, 105, 232, .22)
 }
 
+.brand-mark img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    object-fit: contain
+}
+
 .header-actions {
     gap: .8rem
 }
@@ -118,6 +125,35 @@ button {
     font-weight: 800;
     letter-spacing: .06em;
     text-transform: uppercase
+}
+
+.hero-status {
+    width: max-content;
+    max-width: 100%;
+    justify-content: center;
+    gap: .65rem;
+    margin: 0 auto 1.35rem;
+    padding: .62rem .9rem;
+    color: #176b61;
+    text-transform: none;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, .62);
+    border: 1px solid rgba(148, 163, 184, .24);
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(40, 69, 116, .1);
+    backdrop-filter: blur(14px)
+}
+
+.hero-status .status-dot {
+    flex: 0 0 8px;
+    background: #22c55e;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, .48);
+    animation: status-pulse 1.8s ease-out infinite
+}
+
+@keyframes status-pulse {
+    70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0) }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0) }
 }
 
 .status-dot,
@@ -169,7 +205,8 @@ button {
 .analyzer-hero {
     max-width: 680px;
     margin: 0 auto 3.2rem;
-    text-align: center
+    text-align: center;
+    animation: slide-down-fade 0.7s ease-out forwards
 }
 
 .eyebrow,
@@ -225,7 +262,9 @@ h2 {
 .upload-card {
     max-width: 700px;
     padding: 2rem;
-    margin: auto
+    margin: auto;
+    opacity: 0;
+    animation: slide-up-fade 0.7s ease-out 0.2s forwards
 }
 
 .card-heading {
@@ -366,11 +405,14 @@ button:disabled {
 
 .result-card,
 .chat-panel {
-    padding: 1.8rem
+    min-width: 0;
+    padding: 1.8rem;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease
 }
 
 .result-card pre,
 #summary-text {
+    overflow-wrap: anywhere;
     min-height: 150px;
     max-height: 26rem;
     padding: 1rem 1.1rem;
@@ -396,12 +438,15 @@ button:disabled {
     font-weight: 800;
     background: #eaf2ff;
     border: 0;
-    border-radius: 9px
+    border-radius: 9px;
+    transition: all 0.25s ease
 }
 
 .chat-panel {
     margin-top: 1.5rem;
-    border-top: 4px solid #2ab2aa
+    border-top: 4px solid #2ab2aa;
+    opacity: 0;
+    animation: slide-up-fade 0.6s ease-out 0.8s forwards
 }
 
 .chat-intro {
@@ -452,12 +497,15 @@ button:disabled {
     font-weight: 700;
     background: #f4f8fd;
     border: 1px solid #dce7f5;
-    border-radius: 99px
+    border-radius: 99px;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, color 0.2s
 }
 
 .quick-question:hover {
     color: var(--primary);
-    background: #eaf2ff
+    background: #eaf2ff;
+    transform: scale(1.06) translateY(-2px);
+    box-shadow: 0 6px 16px rgba(33, 105, 232, 0.15)
 }
 
 .chat-box {
@@ -504,10 +552,12 @@ button:disabled {
 }
 
 .chat-message {
+    min-width: 0;
     max-width: 75%;
     padding: .8rem 1rem;
     font-size: .9rem;
     line-height: 1.6;
+    overflow-wrap: anywhere;
     white-space: pre-wrap;
     border-radius: 14px
 }
@@ -593,6 +643,10 @@ button:disabled {
         height: 30px
     }
 
+    .analyzer-hero h1 {
+        font-size: 2rem
+    }
+
     .dark-mode-label {
         display: none
     }
@@ -621,15 +675,6 @@ button:disabled {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.analyzer-hero {
-    animation: slide-down-fade 0.7s ease-out forwards;
-}
-
-.upload-card {
-    opacity: 0;
-    animation: slide-up-fade 0.7s ease-out 0.2s forwards;
-}
-
 /* Stagger the result cards */
 .results-grid .result-card:nth-child(1) {
     opacity: 0;
@@ -639,11 +684,6 @@ button:disabled {
 .results-grid .result-card:nth-child(2) {
     opacity: 0;
     animation: slide-up-fade 0.6s ease-out 0.6s forwards;
-}
-
-.chat-panel {
-    opacity: 0;
-    animation: slide-up-fade 0.6s ease-out 0.8s forwards;
 }
 
 /* Add a pulse effect to the drop area when dragging */
@@ -659,30 +699,12 @@ button:disabled {
 /* --- Hover Animations for App Interface --- */
 
 /* Result Cards & Panels 3D Lift */
-.result-card, .chat-panel {
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-}
-
 .result-card:hover, .chat-panel:hover {
     transform: translateY(-5px);
     box-shadow: 0 22px 60px rgba(40, 69, 116, 0.15);
 }
 
-/* Quick Questions Bouncy Pop */
-.quick-question {
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, color 0.2s;
-}
-
-.quick-question:hover {
-    transform: scale(1.06) translateY(-2px);
-    box-shadow: 0 6px 16px rgba(33, 105, 232, 0.15);
-}
-
 /* Copy Button Hover Enhance */
-.copy-button {
-    transition: all 0.25s ease;
-}
-
 .copy-button:hover {
     background: #dceaff;
     transform: translateY(-2px);

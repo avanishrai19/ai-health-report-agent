@@ -1,5 +1,5 @@
 from PyPDF2 import PdfReader
-from flask import Flask, render_template, request, redirect, session
+from flask import Flask, render_template, request, redirect, send_from_directory, session
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 import os
@@ -45,7 +45,7 @@ UPLOAD_FOLDER = "upload"
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-api_key = os.getenv("GENAI_API_KEY")
+api_key = os.getenv("GENAI_API_KEY") or os.getenv("GEMINI_API_KEY")
 client = genai.Client(api_key=api_key) if api_key else None
 
 # Global Variables[cite: 1]
@@ -57,41 +57,44 @@ chat_history = []
 
 def get_ai_response(prompt_text):
     """
-    Hybrid AI Fallback: Tries Gemini Cloud first, 
-    if it fails or network drops, switches to local Ollama 3b.
+    Hybrid AI fallback: try Gemini, then the local Ollama server.
+    Ollama is attempted even when GENAI_API_KEY is not configured.
     """
-    if client is None:
-        return "AI analysis is unavailable because GENAI_API_KEY is not configured."
+    if client is not None:
+        try:
+            response = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt_text
+            )
+            return response.text
+        except Exception as e:
+            print(f"Gemini Cloud failed ({e}). Switching to local Ollama...")
+
+    ollama_url = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api/generate")
+    ollama_model = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 
     try:
-        # 1. Try Gemini Cloud API
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt_text
+        response = requests.post(
+            ollama_url,
+            json={"model": ollama_model, "prompt": prompt_text, "stream": False},
+            timeout=180
         )
-        return response.text
-        
-    except Exception as e:
-        print(f"⚠️ Gemini Cloud Failed ({e}). Switching to Local Ollama 3b...")
-        
+        if response.status_code == 200:
+            data = response.json()
+            return data.get("response") or "No response from local Ollama."
+
         try:
-            # 2. Fallback to Local Ollama (Port 11434)
-            ollama_url = "http://localhost:11434/api/generate"
-            payload = {
-                "model": "qwen2.5:3b",  # 👈 YAHAN SIRF MODEL KA NAAM CHANGE KIYA HAI
-                "prompt": prompt_text,
-                "stream": False
-            }
-            
-           # Send POST request to Local Ollama
-            res = requests.post(ollama_url, json=payload, timeout=180)
-            if res.status_code == 200:
-                return res.json().get("response", "No response from local Ollama.")
-            else:
-                return f"❌ Error: Local Ollama responded with status {res.status_code}"
-                
-        except Exception as ollama_err:
-            return f"❌ Critical Error: Both Cloud AI and Local Ollama are offline. Details: {ollama_err}"
+            error_detail = response.json().get("error", response.text)
+        except ValueError:
+            error_detail = response.text
+        return f"❌ Local Ollama error (HTTP {response.status_code}): {error_detail}"
+
+    except requests.RequestException as ollama_err:
+        return (
+            "❌ Critical Error: Local Ollama is offline or unreachable. "
+            f"Check that Ollama is running and model '{ollama_model}' is installed. "
+            f"Details: {ollama_err}"
+        )
 
 
 # ==========================================
@@ -103,6 +106,10 @@ def landing():
     if 'user_id' in session:
         return redirect("/home")
     return render_template("LandingPage.html")
+
+@app.route("/sw.js")
+def service_worker():
+    return send_from_directory("static", "sw.js", mimetype="application/javascript")
 
 # --- AUTHENTICATION ROUTES ---[cite: 1]
 

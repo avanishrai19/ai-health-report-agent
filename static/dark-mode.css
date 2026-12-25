@@ -52,6 +52,17 @@ html.dark .welcome-text {
   color: #bdc9da
 }
 
+html.dark .hero-status {
+  color: #d5e3f2;
+  background: rgba(15, 23, 42, .72);
+  border-color: rgba(148, 163, 184, .28);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .24)
+}
+
+html.dark .hero-status .status-dot {
+  background: #4ade80
+}
+
 html.dark .dark-mode-toggle {
   color: #e2e8f0;
   background: rgba(148, 163, 184, .12);
@@ -91,8 +102,7 @@ html.dark .upload-icon {
 }
 
 html.dark .drop-area>span:not(.upload-icon):not(.file-name),
-html.dark .privacy-note,
-html.dark .app-footer {
+html.dark .privacy-note {
   color: #a8b7ca
 }
 
@@ -142,5 +152,6 @@ html.dark .ai-avatar {
 }
 
 html.dark .app-footer {
+  color: #a8b7ca;
   border-color: rgba(148, 163, 184, .18)
 }

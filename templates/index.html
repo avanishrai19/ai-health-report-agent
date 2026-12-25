@@ -5,7 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Upload a medical report and receive clear AI-powered insights.">
+    <meta name="theme-color" content="#2169e8">
     <title>Health Analyzer | AI Health Analyzer</title>
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -18,10 +21,10 @@
 <body>
     <header class="app-header">
         <nav class="app-nav app-container" aria-label="Application navigation"><a class="brand" href="/home"><span
-                    class="brand-mark">✦</span><span>AI Health Analyzer</span></a>
+                    class="brand-mark"><img src="{{ url_for('static', filename='favicon.png') }}"
+                        alt="AI Health Analyzer" width="28" height="28"></span><span>AI Health Analyzer</span></a>
             <div class="header-actions">
-                <div class="system-status"><span class="status-dot"></span>System online</div><button
-                    id="dark-mode-toggle" class="dark-mode-toggle" type="button" aria-pressed="false"><span
+                <button id="dark-mode-toggle" class="dark-mode-toggle" type="button" aria-pressed="false"><span
                         class="theme-icon">☾</span><span class="dark-mode-label">Dark mode</span></button>{% if
                 user_name %}<div class="profile-menu"><span class="welcome-text">Hi, {{ user_name }}</span><a
                         href="/logout" class="logout-btn">Log out</a></div>{% endif %}
@@ -30,6 +33,7 @@
     </header>
     <main class="app-container page-content">
         <section class="analyzer-hero">
+                <div class="system-status hero-status"><span class="status-dot" aria-hidden="true"></span><span>System Online | Smart AI Engine</span></div>
             <p class="eyebrow"><span class="eyebrow-dot"></span>AI-powered report understanding</p>
             <h1>Your health report,<br><span>made easier to understand.</span></h1>
             <p>Upload your medical report and get a simple, clear overview of your health parameters in seconds.</p>
@@ -99,6 +103,13 @@
         </div>
     </footer>
     <script src="{{ url_for('static', filename='javascript/script.js') }}"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(() => console.log('Service Worker registered!'))
+                .catch((err) => console.log('SW Error:', err));
+        }
+    </script>
 </body>
 
 </html>
