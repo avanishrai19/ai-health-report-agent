@@ -15,13 +15,13 @@ is_render = os.getenv("RENDER", "").lower() == "true"
 secret_key = os.getenv("SECRET_KEY")
 database_url = os.getenv("DATABASE_URL")
 
-if is_render and not secret_key:
-    raise RuntimeError("Set SECRET_KEY in Render environment variables to keep sessions stable.")
 if is_render and not database_url:
-    raise RuntimeError("Set DATABASE_URL to a persistent PostgreSQL database on Render.")
+    raise RuntimeError("Set DATABASE_URL to a persistent database on Render.")
 
 app = Flask(__name__)
 app.secret_key = secret_key or os.urandom(32)
+if is_render and not secret_key:
+    app.logger.warning("SECRET_KEY is unset; sessions will expire when the instance restarts.")
 
 # ==========================================
 # 1. DATABASE CONFIGURATION[cite: 1]
